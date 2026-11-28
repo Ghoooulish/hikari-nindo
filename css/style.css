@@ -1,0 +1,364 @@
+:root {
+    --c1: hsla(0, 100%, 100%, 0.05);
+    --c2: #000000;
+    --s: 2.5em;
+    font-family: "IM Fell Great Primer", serif;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+/* font */
+
+.im-fell-great-primer-regular {
+    font-family: "IM Fell Great Primer", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.im-fell-great-primer-regular-italic {
+    font-family: "IM Fell Great Primer", serif;
+    font-weight: 400;
+    font-style: italic;
+}
+
+/*box*/
+
+#hikari-postWrap {
+    width: 500px;
+    height: 800px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    background: #171717c9;
+    border: 1px solid #2f2f2f;
+    z-index: 2;
+    /* border-radius:16px; */
+    color: #e8e2e2;
+    box-shadow: rgba(0, 0, 0, 0.663) 0px 54px 55px, rgba(0, 0, 0, 0.12) 0px -12px 30px, rgba(0, 0, 0, 0.12) 0px 4px 6px, rgba(0, 0, 0, 0.17) 0px 12px 13px, rgba(0, 0, 0, 0.09) 0px -3px 5px;
+}
+
+.hikari-postHeader {
+    padding: 28px 28px 18px;
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, .2);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.hikari-postIcon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hikari-postTitle {
+    font-size: 24px;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    
+;
+}
+
+.hikari-postSub {
+    margin-top: 8px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1.6px;
+    color: rgba(232, 226, 226, .62);
+    
+}
+
+.hikari-postBody {
+    padding: 10px;
+    height: auto;
+    font-family: "IM Fell Great Primer", serif;
+    font-size: 14px;
+    font-weight: 300;
+    text-align: justify;
+}
+
+.hikari-postBody-text {
+    padding: 20px;
+    height: 600px;
+    overflow-y: auto;
+}
+
+.hikari-postFooter {
+    height: 50px;
+    position: relative;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    justify-content: space-around;
+}
+
+/*↓ POST BACKGROUND STARTS HERE ↓*/
+
+#hikari-bgWrap {
+    height: 900px;
+    width: 650px;
+    max-width: 100%;
+    margin: 0 auto;
+    position: relative;
+}
+
+#hikari-bgWrap .inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pattern-background {
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
+    /*diamond pattern*/
+
+    --_g: radial-gradient(#0000 60%, var(--c1) 61% 63%, #0000 64% 77%, var(--c1) 78% 80%, #0000 81%);
+    --_c: , #0000 75%, var(--c2) 0;
+    background:
+        conic-gradient(at 12% 20% var(--_c)) calc(var(--s)* .44) calc(.9*var(--s)),
+        conic-gradient(at 12% 20% var(--_c)) calc(var(--s)*-.06) calc(.4*var(--s)),
+        conic-gradient(at 20% 12% var(--_c)) calc(.9*var(--s)) calc(var(--s)* .44),
+        conic-gradient(at 20% 12% var(--_c)) calc(.4*var(--s)) calc(var(--s)*-.06),
+        var(--_g), var(--_g) calc(var(--s)/2) calc(var(--s)/2) var(--c2);
+    background-size: var(--s) var(--s);
+}
+
+/* 模様の背景の上にくるグラデーション - A gradient overlaid on a patterned background*/
+.pattern-grad-background{
+    content: "";
+    position: absolute;
+inset: 0;
+pointer-events: none;
+    z-index: 1;
+
+    /* ブレンドモードで下の白黒模様の黒の部分だけ色をつける - Use a blend mode to apply color only to the black areas of the underlying black-and-white pattern */
+    mix-blend-mode: screen;
+
+    /*gradient*/
+
+    /*** ↓.your_css_selector_here のコードをここにペースト - Paste the code for `.your_css_selector_here` here. ***/
+    --c-0: hsla(131, 22%, 22%, 1);
+    --x-0: 12%;
+    --y-0: 95%;
+    --c-1: hsla(213, 36%, 31%, 1);
+    --x-1: 59%;
+    --y-1: 89%;
+    --c-2: hsla(160, 66%, 3%, 1);
+    --x-2: 98%;
+    --y-2: 97%;
+    --c-3: hsla(158, 37%, 19%, 1);
+    --x-3: 58%;
+    --y-3: 24%;
+
+    height: 100%;
+    width: 100%;
+    background-color: hsla(187, 100%, 6%, 1);
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 2200 2200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"), radial-gradient(circle at var(--x-0) var(--y-0), var(--c-0) var(--s-start-0), transparent var(--s-end-0)), radial-gradient(circle at var(--x-1) var(--y-1), var(--c-1) var(--s-start-1), transparent var(--s-end-1)), radial-gradient(circle at var(--x-2) var(--y-2), var(--c-2) var(--s-start-2), transparent var(--s-end-2)), radial-gradient(circle at var(--x-3) var(--y-3), var(--c-3) var(--s-start-3), transparent var(--s-end-3));
+    animation: ani-your_css_selector_here 15s linear infinite alternate;
+    background-blend-mode: overlay, normal, normal, normal, normal;
+    will-change: transform, opacity;
+    contain: paint;
+}
+
+@keyframes ani-your_css_selector_here {
+    0% {
+        --c-0: hsla(131, 22%, 22%, 1);
+        --x-0: 12%;
+        --y-0: 95%;
+        --s-start-0: 11.233076274761304%;
+        --s-end-0: 48.917760458821476%;
+        --c-1: hsla(213, 36%, 31%, 1);
+        --x-1: 59%;
+        --y-1: 89%;
+        --s-start-1: 4.468828236460163%;
+        --s-end-1: 45.936928445147885%;
+        --c-2: hsla(160 70% 5%);
+        --x-2: 98%;
+        --y-2: 97%;
+        --s-start-2: 9.099243699928666%;
+        --s-end-2: 43.20400317747202%;
+        --c-3: hsla(158, 37%, 19%, 1);
+        --x-3: 58%;
+        --y-3: 24%;
+        --s-start-3: 8.34456194441396%;
+        --s-end-3: 45.21029724710546%;
+    }
+
+    100% {
+        --c-0: hsla(131, 22%, 22%, 1);
+        --x-0: 11%;
+        --y-0: 42%;
+        --s-start-0: 9.316270890206596%;
+        --s-end-0: 47.27321650879335%;
+        --c-1: hsla(213, 36%, 31%, 1);
+        --x-1: 17%;
+        --y-1: 16%;
+        --s-start-1: 9.607184652436587%;
+        --s-end-1: 48.858759404100496%;
+        --c-2: hsl(157 51.9% 9.5%);
+        --x-2: 97%;
+        --y-2: 59%;
+        --s-start-2: 4.389815627743634%;
+        --s-end-2: 31.884569283636964%;
+        --c-3: hsla(49, 35%, 40%, 1);
+        --x-3: 92%;
+        --y-3: 8%;
+        --s-start-3: 5.8725591296161666%;
+        --s-end-3: 43.030939197624015%;
+    }
+}
+
+@property --c-0 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(131, 22%, 22%, 1)
+}
+
+@property --x-0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 12%
+}
+
+@property --y-0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 95%
+}
+
+@property --s-start-0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 11.233076274761304%
+}
+
+@property --s-end-0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 48.917760458821476%
+}
+
+@property --c-1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(213, 36%, 31%, 1)
+}
+
+@property --x-1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 59%
+}
+
+@property --y-1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 89%
+}
+
+@property --s-start-1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 4.468828236460163%
+}
+
+@property --s-end-1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 45.936928445147885%
+}
+
+@property --c-2 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(160, 66%, 3%, 1)
+}
+
+@property --x-2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 98%
+}
+
+@property --y-2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 97%
+}
+
+@property --s-start-2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 9.099243699928666%
+}
+
+@property --s-end-2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 43.20400317747202%
+}
+
+@property --c-3 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(158, 37%, 19%, 1)
+}
+
+@property --x-3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 58%
+}
+
+@property --y-3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 24%
+}
+
+@property --s-start-3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 8.34456194441396%
+}
+
+@property --s-end-3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 45.21029724710546%
+}
