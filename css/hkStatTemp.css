@@ -102,6 +102,18 @@
     padding: 6px 0;
 }
 
+/* Fixed hero overlay edge gaps */
+
+.hikari-statsWrap .hs-hero {
+    overflow: hidden;
+    background-clip: padding-box;
+}
+
+.hikari-statsWrap .hs-hero::before,
+.hikari-statsWrap .hs-heroOverlay {
+    inset: -1px;
+}
+
 .hikari-statsWrap .hs-name {
     font-size: clamp(28px, 4.6vw, 50px);
     line-height: 1.05;
@@ -142,7 +154,7 @@
 
 .hikari-statsWrap .hs-ribbon {
     display: flex;
-    justify-content: space-between;
+    justify-content: space-around;
     gap: 8px;
     flex-wrap: wrap;
 }
@@ -169,11 +181,30 @@
     font-weight: normal;
 }
 
+.ov-num {
+    cursor: default;
+    transition:
+        transform 0.3s ease,
+        filter 0.3s ease;
+}
+.ov-num:hover, .ov-num:focus-visible {
+  filter: brightness(1.2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ov-num:hover, .ov-num:focus-visible {
+    transform: scale(1.15);
+  }
+}
+
 .hikari-statsWrap .hs-radio {
-    position: absolute;
+    position: fixed;
+    top: 0;
+    left: 0;
     width: 1px;
     height: 1px;
     opacity: 0;
+    pointer-events: none;
     overflow: hidden;
 }
 
@@ -183,6 +214,7 @@
     background: #172220cc;
     border-block: 1px solid var(--hs-line);
     padding: 0 10px;
+    justify-content: center;
 }
 
 .hikari-statsWrap .hs-nav label {
@@ -217,6 +249,95 @@
     flex: 1;
     height: 1px;
     background: linear-gradient(90deg, var(--hs-line), transparent);
+}
+
+/* Vertical cards */
+
+.hikari-statsWrap .hs-vcard {
+    width: 100%;
+    max-width: 260px;
+    min-width: 0;
+    border-radius: 0px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #a0c0ad05;
+    border: 1px solid var(--hs-line);
+    overflow: hidden;
+}
+
+/* Card image */
+
+.hs-vcard-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    background-color: #20332f;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Card content */
+
+.hs-vcard-body {
+    flex: 1;
+    padding: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hs-vcard-label,
+.hs-vcard-footer {
+    font: 10px/1.5 Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--hs-muted);
+}
+
+.hs-vcard-title {
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--hs-ink);
+}
+
+.hs-vcard-subtitle {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--hs-muted);
+}
+
+.hs-vcard-desc {
+    padding-top: 12px;
+    margin-top: 4px;
+    border-top: 1px solid var(--hs-line);
+    height: 80px;
+
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    overflow-y: auto;
+    
+}
+
+/* Card footer */
+
+.hs-vcard-footer {
+    padding: 12px;
+    text-align: center;
+    background: #0b101355;
+    border-top: 1px solid var(--hs-line);
+}
+
+.hikari-statsWrap .hs-vcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 260px));
+    justify-content: center;
+    align-items: stretch;
+    gap: 12px;
 }
 
 .hikari-statsWrap .hs-grid {
@@ -453,4 +574,89 @@
 .hikari-statsWrap #hs-gallery:focus-visible~.hs-nav label[for="hs-gallery"] {
     outline: 2px solid #a9c7ba;
     outline-offset: -3px;
+}
+
+/* Horizontal card carousel */
+
+/* .hikari-statsWrap .hs-carousel {
+    --card-width: 280px;
+    --card-gap: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--card-gap);
+
+    width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding-bottom: 12px;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #657e71 #111918;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 2%,
+        black 98%,
+        transparent
+    );
+} */
+
+.hikari-statsWrap .hs-carousel {
+    --card-width: 250px;
+    --card-gap: 18px;
+
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: var(--card-gap);
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding-bottom: 22px;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    scrollbar-width: thin;
+    scrollbar-color: #657e71 #111918;
+    mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 2%,
+        black 98%,
+        transparent
+    );
+}
+
+/* Prevent cards from shrinking */
+
+.hikari-statsWrap .hs-carousel > .hs-vcard {
+    flex: 0 0 var(--card-width);
+
+    width: var(--card-width);
+    min-width: var(--card-width);
+    max-width: var(--card-width);
+
+    scroll-snap-align: start;
+}
+
+.hs-carousel::-webkit-scrollbar {
+    height: 4px;
 }
