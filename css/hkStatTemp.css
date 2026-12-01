@@ -1,20 +1,25 @@
 /* Load after the existing hikari.css. */
 .hikari-bgWrap.hikari-stats-bg {
-    --stats-padding: clamp(12px, 4.8vw, 48px);
+    --stats-padding: clamp(12px, 4vw, 40px);
     --stats-height: 800px;
     --hs-line: #708c7d40;
     --hs-muted: #a5b9b1;
     --hs-ink: #e8e2e2;
-    width: 975px;
-    max-width: 100%;
+
+    width: 100%;
+    max-width: 975px;
+    min-width: 0;
     height: auto;
     min-height: 0;
+
     padding: var(--stats-padding);
     margin: 0 auto;
-    display: grid;
-    place-items: center;
+
+    display: block;
     position: relative;
     isolation: isolate;
+    overflow: hidden;
+    box-sizing: border-box;
 }
 
 .hikari-stats-bg,
@@ -1147,12 +1152,6 @@
     gap: 4px;
 }
 
-.hikari-statsWrap .hs-list-content a {
-    flex: 1;
-    color: #c7d9d1;
-    font-size: 14px;
-}
-
 /* Entry subtitle */
 
 .hikari-statsWrap .hs-list-subtitle {
@@ -1213,135 +1212,6 @@
     opacity: 1;
 }
 
-.hikari-statsWrap .hs-tag.no-kill {
-    color: #d0a5ad;
-    background: #a5738018;
-    border-color: #a5738055;
-}
-
-/* Responsive thread entries */
-
-@media (max-width: 600px) {
-    .hikari-statsWrap .hs-thread-list > .hs-list-row {
-        flex-wrap: wrap;
-    }
-
-    .hikari-statsWrap .hs-thread-list .hs-list-content {
-        flex-basis: 100%;
-    }
-
-    .hikari-statsWrap .hs-thread-list .hs-list-tags {
-        justify-content: flex-start;
-    }
-}
-
-/* ========================================
-   THREAD LIST
-   ======================================== */
-
-.hikari-statsWrap .hs-thread-list > .hs-list-row {
-    padding: 14px 0;
-    gap: 16px;
-}
-
-.hikari-statsWrap .hs-thread-list > .hs-list-row:first-child {
-    padding-top: 4px;
-}
-
-.hikari-statsWrap .hs-thread-list > .hs-list-row:last-child {
-    border-bottom: 0;
-    padding-bottom: 4px;
-}
-
-.hikari-statsWrap .hs-thread-list .hs-list-name {
-    font-size: 16px;
-    transition: color .3s ease;
-}
-
-.hikari-statsWrap .hs-thread-list .hs-list-tags {
-    flex-shrink: 0;
-}
-
-.hikari-statsWrap .hs-thread-list .hs-tag {
-    min-width: 28px;
-    padding: 5px 8px;
-    cursor: default;
-    transition: filter .3s ease;
-}
-
-.hikari-statsWrap .hs-thread-list .hs-tag:hover {
-    filter: brightness(1.3);
-}
-
-/* ========================================
-   THREAD TAG COLOURS
-   ======================================== */
-
-/* Private — Hydrangea Lavender */
-
-.hikari-statsWrap .hs-tag.no-kill {
-    color: #c0afd9;
-    background: #82749c18;
-    border-color: #82749c55;
-}
-
-/* Solo — Steel Blue */
-
-.hikari-statsWrap .hs-tag.solo {
-    color: #a6bfce;
-    background: #648e9918;
-    border-color: #648e9955;
-}
-
-/* Open — Jade Green */
-
-.hikari-statsWrap .hs-tag.open {
-    color: #a5c5b1;
-    background: #789b8c18;
-    border-color: #789b8c55;
-}
-
-/* Mission — Champagne Gold */
-
-.hikari-statsWrap .hs-tag.mission {
-    color: #d2c19a;
-    background: #bca37b18;
-    border-color: #bca37b55;
-}
-
-/* Travel — Iridescent Teal */
-
-.hikari-statsWrap .hs-tag.travel {
-    color: #91d0cb;
-    background: #509e9918;
-    border-color: #509e9955;
-}
-
-/* No-Kill — Antique Rose */
-
-.hikari-statsWrap .hs-tag.private {
-    color: #d0a5ad;
-    background: #a5738018;
-    border-color: #a5738055;
-}
-
-/* Responsive thread entries */
-
-@media (max-width: 600px) {
-    .hikari-statsWrap .hs-thread-list > .hs-list-row {
-        flex-wrap: wrap;
-    }
-
-    .hikari-statsWrap .hs-thread-list .hs-list-content {
-        flex-basis: 100%;
-    }
-
-    .hikari-statsWrap .hs-thread-list .hs-list-tags {
-        justify-content: flex-start;
-    }
-}
-
-
 /* Prevent unwanted Jcink line breaks */
 
 /* .hikari-statsWrap .hs-list-content > br {
@@ -1355,8 +1225,33 @@
 /* Prevent unwanted Jcink line breaks */
 
 .hikari-statsWrap .hs-list > br,
-.hikari-statsWrap .hs-list-row > br 
-.hikari-statsWrap .hs-list-content > br
+.hikari-statsWrap .hs-list-row > br,
+.hikari-statsWrap .hs-list-content > br,
 .hikari-statsWrap .hs-element > br {
     display: none;
 }
+/* Jcink structural line breaks */
+.hikari-statsWrap > br, .hikari-statsWrap .hs-content > br,
+.hikari-statsWrap .hs-panel > br, .hikari-statsWrap .hs-grid > br,
+.hikari-statsWrap .hs-nav > br, .hikari-statsWrap .hs-carousel > br,
+.hikari-statsWrap .hs-list-tags > br { display: none; }
+.hikari-statsWrap .hs-thread-list > .hs-list-row { padding: 14px 0; gap: 16px; }
+.hikari-statsWrap .hs-thread-list > .hs-list-row:first-child { padding-top: 4px; }
+.hikari-statsWrap .hs-thread-list > .hs-list-row:last-child { border-bottom: 0; padding-bottom: 4px; }
+.hikari-statsWrap .hs-thread-list .hs-list-name { font-size: 16px; transition: color .3s ease; }
+.hikari-statsWrap .hs-thread-list .hs-list-tags { flex-shrink: 0; }
+.hikari-statsWrap .hs-thread-list .hs-tag { min-width: 28px; padding: 5px 8px; cursor: default; transition: filter .3s ease; }
+.hikari-statsWrap .hs-thread-list .hs-tag:hover { filter: brightness(1.3); }
+@media (max-width: 600px) { .hikari-statsWrap .hs-thread-list > .hs-list-row { flex-wrap: wrap; } .hikari-statsWrap .hs-thread-list .hs-list-content { flex-basis: 100%; } .hikari-statsWrap .hs-thread-list .hs-list-tags { justify-content: flex-start; } }
+
+.hikari-statsWrap .hs-tag.private { color: #c0afd9; background: #82749c18; border-color: #82749c55; }
+
+.hikari-statsWrap .hs-tag.solo { color: #a6bfce; background: #648e9918; border-color: #648e9955; }
+
+.hikari-statsWrap .hs-tag.open { color: #a5c5b1; background: #789b8c18; border-color: #789b8c55; }
+
+.hikari-statsWrap .hs-tag.mission { color: #d2c19a; background: #bca37b18; border-color: #bca37b55; }
+
+.hikari-statsWrap .hs-tag.travel { color: #91d0cb; background: #509e9918; border-color: #509e9955; }
+
+.hikari-statsWrap .hs-tag.no-kill { color: #d0a5ad; background: #a5738018; border-color: #a5738055; }
