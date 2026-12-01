@@ -1,5 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&display=swap");
 
+.hikari-bgWrap,
+.hikari-bgWrap *,
+.hikari-bgWrap *::before,
+.hikari-bgWrap *::after {
+    box-sizing: border-box;
+}
+
 /* 01. Template settings and diamond pattern */
 .hikari-bgWrap {
     --post-width: 500px;
