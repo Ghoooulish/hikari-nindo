@@ -1,0 +1,344 @@
+@import url("https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&display=swap");
+
+.hikari-bgWrap,
+.hikari-bgWrap *,
+.hikari-bgWrap *::before,
+.hikari-bgWrap *::after {
+    box-sizing: border-box;
+}
+
+/* 01. Template settings and diamond pattern */
+.hikari-bgWrap {
+    --post-width: 500px;
+    --post-height: 800px;
+    --text-color: #e8e2e2;
+    --divider-color: rgba(255, 255, 255, .2);
+    --c1: hsla(0, 100%, 100%, .05);
+    --c2: #000;
+    --s: 2.5em;
+    width: 650px;
+    max-width: 100%;
+    min-height: calc(var(--post-height) + 100px);
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    font-family: "IM Fell Great Primer", Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    text-transform: none;
+    letter-spacing: normal;
+    text-align: left;
+    --_g: radial-gradient(#0000 60%, var(--c1) 61% 63%, #0000 64% 77%, var(--c1) 78% 80%, #0000 81%);
+    --_c: , #0000 75%, var(--c2) 0;
+    background:
+        conic-gradient(at 12% 20% var(--_c)) calc(var(--s)* .44) calc(.9*var(--s)),
+        conic-gradient(at 12% 20% var(--_c)) calc(var(--s)*-.06) calc(.4*var(--s)),
+        conic-gradient(at 20% 12% var(--_c)) calc(.9*var(--s)) calc(var(--s)* .44),
+        conic-gradient(at 20% 12% var(--_c)) calc(.4*var(--s)) calc(var(--s)*-.06),
+        var(--_g), var(--_g) calc(var(--s)/2) calc(var(--s)/2) var(--c2);
+    background-size: var(--s) var(--s);
+}
+
+.hikari-bgWrap, .hikari-bgWrap *, .hikari-bgWrap::before {
+    box-sizing: border-box;
+}
+
+/* 02. Post container */
+.hikari-bgWrap .hikari-postWrap {
+    position: relative;
+    z-index: 1;
+    width: min(100%, var(--post-width));
+    height: var(--post-height);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #171717c9;
+    border: 1px solid #2f2f2f;
+    color: var(--text-color);
+    box-shadow: 0 54px 55px rgba(0,0,0,.663), 0 -12px 30px rgba(0,0,0,.12), 0 4px 6px rgba(0,0,0,.12), 0 12px 13px rgba(0,0,0,.17), 0 -3px 5px rgba(0,0,0,.09);
+}
+
+/* 03. Header */
+.hikari-bgWrap .hikari-postHeader {
+    flex-shrink: 0;
+    padding: 28px 28px 18px;
+    border-bottom: 1px solid var(--divider-color);
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 8px;
+}
+.hikari-bgWrap .hikari-postIcon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+}
+.hikari-bgWrap .hikari-postTitle {
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    font-weight: 400;
+}
+.hikari-bgWrap .hikari-postSub {
+    margin-top: 8px;
+    font-size: 10px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: rgba(232,226,226,.62);
+}
+
+/* 04. Scrollable text and footer */
+.hikari-bgWrap .hikari-postBody {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 400;
+    text-align: justify;
+}
+.hikari-bgWrap .hikari-postBody-text {
+    flex: 1;
+    min-height: 0;
+    padding: 20px;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+}
+.hikari-bgWrap .hikari-postBody-text p {
+    margin: 0 0 1em;
+}
+.hikari-bgWrap .hikari-postBody-text p:last-child {
+    margin-bottom: 0;
+}
+.hikari-bgWrap .hikari-postBody-text hr {
+    margin: 1em 0;
+    border: 0;
+    border-top: 1px solid var(--divider-color);
+}
+.hikari-bgWrap .hikari-postFooter {
+    flex: 0 0 50px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider-color);
+    display: flex;
+    justify-content: space-around;
+}
+
+/* 05. Animated gradient overlay */
+.hikari-bgWrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    mix-blend-mode: screen;
+    --hk-c0: hsla(131, 22%, 22%, 1);
+    --hk-x0: 12%;
+    --hk-y0: 95%;
+    --hk-c1: hsla(213, 36%, 31%, 1);
+    --hk-x1: 59%;
+    --hk-y1: 89%;
+    --hk-c2: hsla(160, 66%, 3%, 1);
+    --hk-x2: 98%;
+    --hk-y2: 97%;
+    --hk-c3: hsla(158, 37%, 19%, 1);
+    --hk-x3: 58%;
+    --hk-y3: 24%;
+
+    --hk-s0: 11.233076274761304%;
+    --hk-e0: 48.917760458821476%;
+    --hk-s1: 4.468828236460163%;
+    --hk-e1: 45.936928445147885%;
+    --hk-s2: 9.099243699928666%;
+    --hk-e2: 43.20400317747202%;
+    --hk-s3: 8.34456194441396%;
+    --hk-e3: 45.21029724710546%;
+    background-color: hsla(187, 100%, 6%, 1);
+    background-image:
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 2200 2200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E"),
+        radial-gradient(circle at var(--hk-x0) var(--hk-y0), var(--hk-c0) var(--hk-s0), transparent var(--hk-e0)),
+        radial-gradient(circle at var(--hk-x1) var(--hk-y1), var(--hk-c1) var(--hk-s1), transparent var(--hk-e1)),
+        radial-gradient(circle at var(--hk-x2) var(--hk-y2), var(--hk-c2) var(--hk-s2), transparent var(--hk-e2)),
+        radial-gradient(circle at var(--hk-x3) var(--hk-y3), var(--hk-c3) var(--hk-s3), transparent var(--hk-e3));
+    animation: hikari-gradient 15s linear infinite alternate;
+    background-blend-mode: overlay, normal, normal, normal, normal;
+    contain: paint;
+}
+
+@keyframes hikari-gradient {
+    0% {
+        --hk-c0: hsla(131, 22%, 22%, 1);
+        --hk-x0: 12%;
+        --hk-y0: 95%;
+        --hk-s0: 11.233076274761304%;
+        --hk-e0: 48.917760458821476%;
+        --hk-c1: hsla(213, 36%, 31%, 1);
+        --hk-x1: 59%;
+        --hk-y1: 89%;
+        --hk-s1: 4.468828236460163%;
+        --hk-e1: 45.936928445147885%;
+        --hk-c2: hsla(160 70% 5%);
+        --hk-x2: 98%;
+        --hk-y2: 97%;
+        --hk-s2: 9.099243699928666%;
+        --hk-e2: 43.20400317747202%;
+        --hk-c3: hsla(158, 37%, 19%, 1);
+        --hk-x3: 58%;
+        --hk-y3: 24%;
+        --hk-s3: 8.34456194441396%;
+        --hk-e3: 45.21029724710546%;
+    }
+
+    100% {
+        --hk-c0: hsla(131, 22%, 22%, 1);
+        --hk-x0: 11%;
+        --hk-y0: 42%;
+        --hk-s0: 9.316270890206596%;
+        --hk-e0: 47.27321650879335%;
+        --hk-c1: hsla(213, 36%, 31%, 1);
+        --hk-x1: 17%;
+        --hk-y1: 16%;
+        --hk-s1: 9.607184652436587%;
+        --hk-e1: 48.858759404100496%;
+        --hk-c2: hsl(157 51.9% 9.5%);
+        --hk-x2: 97%;
+        --hk-y2: 59%;
+        --hk-s2: 4.389815627743634%;
+        --hk-e2: 31.884569283636964%;
+        --hk-c3: hsla(49, 35%, 40%, 1);
+        --hk-x3: 92%;
+        --hk-y3: 8%;
+        --hk-s3: 5.8725591296161666%;
+        --hk-e3: 43.030939197624015%;
+    }
+}
+
+@property --hk-c0 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(131, 22%, 22%, 1);
+}
+
+@property --hk-x0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 12%;
+}
+
+@property --hk-y0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 95%;
+}
+
+@property --hk-s0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 11.233076274761304%;
+}
+
+@property --hk-e0 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 48.917760458821476%;
+}
+
+@property --hk-c1 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(213, 36%, 31%, 1);
+}
+
+@property --hk-x1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 59%;
+}
+
+@property --hk-y1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 89%;
+}
+
+@property --hk-s1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 4.468828236460163%;
+}
+
+@property --hk-e1 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 45.936928445147885%;
+}
+
+@property --hk-c2 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(160, 66%, 3%, 1);
+}
+
+@property --hk-x2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 98%;
+}
+
+@property --hk-y2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 97%;
+}
+
+@property --hk-s2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 9.099243699928666%;
+}
+
+@property --hk-e2 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 43.20400317747202%;
+}
+
+@property --hk-c3 {
+    syntax: '<color>';
+    inherits: false;
+    initial-value: hsla(158, 37%, 19%, 1);
+}
+
+@property --hk-x3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 58%;
+}
+
+@property --hk-y3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 24%;
+}
+
+@property --hk-s3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 8.34456194441396%;
+}
+
+@property --hk-e3 {
+    syntax: '<percentage>';
+    inherits: false;
+    initial-value: 45.21029724710546%;
+}
+
+/* 06. Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .hikari-bgWrap::before { animation: none; }
+}

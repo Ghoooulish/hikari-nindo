@@ -1,6 +1,6 @@
 /* Load after the existing hikari.css. */
 .hikari-bgWrap.hikari-stats-bg {
-    --stats-padding: clamp(12px, 4vw, 40px);
+    --stats-padding: clamp(12px, 4%, 40px);
     --stats-height: 800px;
     --hs-line: #708c7d40;
     --hs-muted: #a5b9b1;
@@ -19,6 +19,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    container-type: inline-size;
     box-sizing: border-box;
 }
 
@@ -136,7 +137,7 @@
     color: var(--hs-muted);
 }
 
-.hs-nav label {
+.hikari-statsWrap .hs-nav label {
     font: 10px/1.5 Arial, sans-serif;
     text-transform: uppercase;
     letter-spacing: 1.8px;
@@ -193,24 +194,24 @@
     font-weight: normal;
 }
 
-.ov-num {
+.hikari-statsWrap .ov-num {
     cursor: default;
     transition:
         transform 0.3s ease,
         filter 0.3s ease;
 }
-.ov-num:hover, .ov-num:focus-visible {
+.hikari-statsWrap .ov-num:hover, .hikari-statsWrap .ov-num:focus-visible {
   filter: brightness(1.2);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .ov-num:hover, .ov-num:focus-visible {
+  .hikari-statsWrap .ov-num:hover, .hikari-statsWrap .ov-num:focus-visible {
     transform: scale(1.15);
   }
 }
 
 .hikari-statsWrap .hs-radio {
-    position: fixed;
+    position: absolute;
     top: 0;
     left: 0;
     width: 1px;
@@ -346,7 +347,7 @@
 
 /* Card image */
 
-.hs-vcard-image {
+.hikari-statsWrap .hs-vcard-image {
     width: 100%;
     aspect-ratio: 1/1;
 
@@ -358,7 +359,7 @@
 
 /* Card content */
 
-.hs-vcard-body {
+.hikari-statsWrap .hs-vcard-body {
     flex: 1;
     padding: 18px;
 
@@ -367,27 +368,27 @@
     gap: 8px;
 }
 
-.hs-vcard-label,
-.hs-vcard-footer {
+.hikari-statsWrap .hs-vcard-label,
+.hikari-statsWrap .hs-vcard-footer {
     font: 10px/1.5 Arial, sans-serif;
     text-transform: uppercase;
     letter-spacing: 1.8px;
     color: var(--hs-muted);
 }
 
-.hs-vcard-title {
+.hikari-statsWrap .hs-vcard-title {
     font-size: 24px;
     line-height: 1.2;
     color: var(--hs-ink);
 }
 
-.hs-vcard-subtitle {
+.hikari-statsWrap .hs-vcard-subtitle {
     font-size: 13px;
     font-style: italic;
     color: var(--hs-muted);
 }
 
-.hs-vcard-desc {
+.hikari-statsWrap .hs-vcard-desc {
     padding-top: 12px;
     margin-top: 4px;
     border-top: 1px solid var(--hs-line);
@@ -402,7 +403,7 @@
 
 /* Card footer */
 
-.hs-vcard-footer {
+.hikari-statsWrap .hs-vcard-footer {
     padding: 12px;
     text-align: center;
     background: #0b101355;
@@ -621,7 +622,7 @@
     border-bottom: 0;
 }
 
-@media(max-width: 600px) {
+@container (max-width: 600px) {
     .hikari-statsWrap .hs-hero {
         padding: 18px;
         gap: 12px;
@@ -836,7 +837,7 @@
 } */
 
 .hikari-statsWrap .hs-carousel {
-    --card-width: 250px;
+    --card-width: min(250px, 100%);
     --card-gap: 18px;
 
     display: flex;
@@ -881,7 +882,7 @@
     scroll-snap-align: start;
 }
 
-.hs-carousel::-webkit-scrollbar {
+.hikari-statsWrap .hs-carousel::-webkit-scrollbar {
     height: 4px;
 }
 
@@ -1242,7 +1243,7 @@
 .hikari-statsWrap .hs-thread-list .hs-list-tags { flex-shrink: 0; }
 .hikari-statsWrap .hs-thread-list .hs-tag { min-width: 28px; padding: 5px 8px; cursor: default; transition: filter .3s ease; }
 .hikari-statsWrap .hs-thread-list .hs-tag:hover { filter: brightness(1.3); }
-@media (max-width: 600px) { .hikari-statsWrap .hs-thread-list > .hs-list-row { flex-wrap: wrap; } .hikari-statsWrap .hs-thread-list .hs-list-content { flex-basis: 100%; } .hikari-statsWrap .hs-thread-list .hs-list-tags { justify-content: flex-start; } }
+@container (max-width: 600px) { .hikari-statsWrap .hs-thread-list > .hs-list-row { flex-wrap: wrap; } .hikari-statsWrap .hs-thread-list .hs-list-content { flex-basis: 100%; } .hikari-statsWrap .hs-thread-list .hs-list-tags { justify-content: flex-start; } }
 
 .hikari-statsWrap .hs-tag.private { color: #c0afd9; background: #82749c18; border-color: #82749c55; }
 
@@ -1255,3 +1256,31 @@
 .hikari-statsWrap .hs-tag.travel { color: #91d0cb; background: #509e9918; border-color: #509e9955; }
 
 .hikari-statsWrap .hs-tag.no-kill { color: #d0a5ad; background: #a5738018; border-color: #a5738055; }
+
+/* Embedded forum sizing safeguards */
+.hikari-statsWrap .hs-panel,
+.hikari-statsWrap .hs-grid > *,
+.hikari-statsWrap .hs-card,
+.hikari-statsWrap .hs-field {
+    min-width: 0;
+    max-width: 100%;
+}
+.hikari-statsWrap .hs-jutsu-row,
+.hikari-statsWrap .hs-list > .hs-list-row {
+    flex-wrap: wrap;
+}
+.hikari-statsWrap .hs-list-tags,
+.hikari-statsWrap .hs-jutsu-tags {
+    max-width: 100%;
+}
+@container (max-width: 600px) {
+    .hikari-statsWrap .hs-grid.hs-portrait-grid-l,
+    .hikari-statsWrap .hs-grid.hs-portrait-grid-r {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hikari-statsWrap .hs-meter {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+        gap: 8px;
+    }
+    .hikari-statsWrap .hs-heroText { max-width: 100%; }
+}
