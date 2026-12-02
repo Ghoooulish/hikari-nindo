@@ -43,6 +43,11 @@
     background-size: var(--s) var(--s);
 }
 
+.hk-speech {
+color: #6771A2;
+font-weight: bold;
+}
+
 
 /* 02. Post container */
 .hikari-bgWrap .hikari-postWrap {
