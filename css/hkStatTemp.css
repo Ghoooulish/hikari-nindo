@@ -610,14 +610,6 @@
     }
 }
 
-/* .hikari-statsWrap .hs-meter {
-    display: grid;
-    grid-template-columns: 90px 1fr 40px;
-    align-items: center;
-    gap: 12px;
-    margin: 10px 0;
-} */
-
 .hikari-statsWrap .hs-track {
     height: 4px;
     background: #35443e;
@@ -660,7 +652,9 @@
     }
 }
 
-/* Cards spanning multiple rows */
+/* ========================================
+   Cards spanning multiple rows
+   ======================================== */
 
 .hikari-statsWrap .hs-span-row {
     grid-row: span 2;
@@ -812,7 +806,9 @@
     outline-offset: -3px;
 }
 
-/* Horizontal card carousel */
+/* ========================================
+   Horizontal card carousel
+   ======================================== */
 
 /* .hikari-statsWrap .hs-carousel {
     --card-width: 280px;
@@ -897,7 +893,9 @@
     height: 4px;
 }
 
-/* Decorative bullet list */
+/* ========================================
+   Decorative bullet list
+   ======================================== */
 
 .hikari-statsWrap .hs-list {
     list-style-type: "✦  ";
@@ -1534,7 +1532,71 @@
     background: rgba(145, 175, 161, 0.8);
 }
 
-/* Prevent unwanted Jcink line breaks */
+/* ========================================
+   FINANCIAL LEDGER
+   ======================================== */
+
+.hikari-statsWrap .hs-ledger-amount {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.hikari-statsWrap .hs-ledger-amount.hs-income {
+    color: #a5c5b1;
+}
+
+.hikari-statsWrap .hs-ledger-amount.hs-expense {
+    color: #c99b9e;
+}
+
+.hikari-statsWrap .hs-balance,
+.hikari-statsWrap .hs-earned,
+.hikari-statsWrap .hs-spent {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   SCROLLABLE FINANCIAL LEDGER
+   ======================================== */
+
+.hikari-statsWrap .hs-ledger {
+    max-height: var(--ledger-height, 250px);
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(145, 175, 161, 0.45) transparent;
+    overscroll-behavior-y: contain;
+}
+
+/* Prevent transaction rows from shrinking */
+
+.hikari-statsWrap .hs-ledger > .hs-list-row {
+    flex-shrink: 0;
+}
+
+/* Custom scrollbar */
+
+.hikari-statsWrap .hs-ledger::-webkit-scrollbar {
+    width: 3px;
+}
+
+.hikari-statsWrap .hs-ledger::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.hikari-statsWrap .hs-ledger::-webkit-scrollbar-thumb {
+    background: rgba(145, 175, 161, 0.45);
+    border-radius: 2px;
+}
+
+.hikari-statsWrap .hs-ledger::-webkit-scrollbar-thumb:hover {
+    background: rgba(145, 175, 161, 0.8);
+}
+
+/* ========================================
+   Prevent unwanted Jcink line breaks
+   ======================================== */
 
 .hikari-statsWrap .hs-list > br,
 .hikari-statsWrap .hs-list-row > br,
