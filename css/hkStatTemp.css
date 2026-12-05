@@ -1224,15 +1224,315 @@
     opacity: 1;
 }
 
-/* Prevent unwanted Jcink line breaks */
+/* ========================================
+   COLLAPSIBLE LIST
+   ======================================== */
 
-/* .hikari-statsWrap .hs-list-content > br {
-    display: none;
-} */
+.hikari-statsWrap .hs-collapse-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+}
 
-/* .hikari-statsWrap .hs-element > br {
+/* Individual entry */
+
+.hikari-statsWrap .hs-collapse-item {
+    width: 100%;
+    min-width: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hikari-statsWrap .hs-collapse-item:last-child {
+    border-bottom: none;
+}
+
+/* Clickable title */
+
+.hikari-statsWrap .hs-collapse-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    list-style: none;
+    cursor: pointer;
+    color: inherit;
+    transition: color 0.2s ease;
+}
+
+/* Remove default arrow */
+
+.hikari-statsWrap .hs-collapse-item summary::-webkit-details-marker {
     display: none;
-} */
+}
+
+/* Expand / collapse indicator */
+
+.hikari-statsWrap .hs-collapse-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 14px;
+    color: #91afa1;
+    transition: color 0.2s ease;
+}
+
+.hikari-statsWrap .hs-collapse-item[open] summary::after {
+    content: "−";
+}
+
+/* Hover and active states */
+
+.hikari-statsWrap .hs-collapse-item summary:hover,
+.hikari-statsWrap .hs-collapse-item[open] summary {
+    color: #a5c5b1;
+}
+
+/* Expanded description */
+
+.hikari-statsWrap .hs-collapse-desc {
+    margin: 0 0 12px;
+    padding: 4px 12px;
+    border-left: 1px solid rgba(145, 175, 161, 0.45);
+    font-size: 12px;
+    line-height: 1.7;
+    color: #aebdb6;
+    overflow-wrap: anywhere;
+    animation: hs-collapse-in 0.25s ease;
+}
+
+/* Description entrance animation */
+
+@keyframes hs-collapse-in {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   COLLAPSIBLE GRID ALIGNMENT
+   ======================================== */
+
+/* Grid containing collapsible cards */
+
+.hikari-statsWrap .hs-collapse-grid {
+    align-items: stretch;
+    grid-auto-rows: auto;
+    gap: 8px;
+}
+
+/* Standardise card dimensions */
+
+.hikari-statsWrap .hs-collapse-grid > .hs-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    min-width: 0;
+    min-height: 80px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* Consistent entry spacing */
+
+.hikari-statsWrap .hs-collapse-item {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Align title and indicator */
+
+.hikari-statsWrap .hs-collapse-item summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0;
+    min-height: 44px;
+    line-height: 1.5;
+}
+
+/* Title and optional subtitle */
+
+.hikari-statsWrap .hs-collapse-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.hikari-statsWrap .hs-collapse-heading .hs-list-name {
+    margin: 0;
+}
+
+.hikari-statsWrap .hs-collapse-heading .hs-list-subtitle {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Keep indicator aligned with title */
+
+.hikari-statsWrap .hs-collapse-item summary::after {
+    flex-shrink: 0;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* Expanded description spacing */
+
+.hikari-statsWrap .hs-collapse-desc {
+    margin: 8px 0 0;
+    padding: 4px 12px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   MASONRY COLLAPSIBLE CARDS
+   ======================================== */
+
+.hikari-statsWrap .hs-masonry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Independent columns */
+
+.hikari-statsWrap .hs-masonry-col {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Individual cards */
+
+.hikari-statsWrap .hs-masonry .hs-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    min-height: 80px;
+    height: auto;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+/* Collapsible entry */
+
+.hikari-statsWrap .hs-masonry .hs-collapse-item {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Clickable heading */
+
+.hikari-statsWrap .hs-masonry summary {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+/* Expanded description */
+
+.hikari-statsWrap .hs-masonry .hs-collapse-desc {
+    margin: 8px 0 0;
+    padding: 4px 12px;
+    overflow-wrap: anywhere;
+}
+
+/* Responsive single-column layout */
+
+@container (max-width: 450px) {
+    .hikari-statsWrap .hs-masonry {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ========================================
+   BLOODLINE & ELEMENTS ALIGNMENT
+   ======================================== */
+
+/* Match column heights when collapsed */
+
+.hikari-statsWrap .hs-bloodline-grid {
+    align-items: stretch;
+}
+
+/* Allow the Elements card to fill its column */
+
+.hikari-statsWrap .hs-bloodline-grid .hs-elements-card {
+    flex: 1;
+    height: auto;
+}
+
+/* Restore independent columns when expanded */
+
+.hikari-statsWrap .hs-bloodline-grid:has(details[open]) {
+    align-items: start;
+}
+
+/* Prevent Elements from stretching when expanded */
+
+.hikari-statsWrap .hs-bloodline-grid:has(details[open])
+.hs-elements-card {
+    flex: 0 0 auto;
+}
+
+/* Scrollable collapsible descriptions */
+
+.hikari-statsWrap .hs-collapse-desc {
+    max-height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 12px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(145, 175, 161, 0.45) transparent;
+    overscroll-behavior-y: contain;
+}
+
+.hikari-statsWrap .hs-collapse-desc::-webkit-scrollbar {
+    width: 3px;
+}
+
+.hikari-statsWrap .hs-collapse-desc::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.hikari-statsWrap .hs-collapse-desc::-webkit-scrollbar-thumb {
+    background: rgba(145, 175, 161, 0.45);
+    border-radius: 2px;
+}
+
+.hikari-statsWrap .hs-collapse-desc::-webkit-scrollbar-thumb:hover {
+    background: rgba(145, 175, 161, 0.8);
+}
 
 /* Prevent unwanted Jcink line breaks */
 
