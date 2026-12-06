@@ -2,49 +2,108 @@
    Mission Hero Banner
 ================================== */
 
-/* Full-width mission hero */
+.hkMissionBanner {
+    position: relative;
+    isolation: isolate;
+    width: auto;
+    min-width: 0;
+
+    margin-top: calc(-1 * var(--ml-inner-padding, 25px));
+    margin-left: calc(-1 * var(--ml-inner-padding, 25px));
+    margin-right: calc(-1 * var(--ml-inner-padding, 25px));
+    margin-bottom: 5px;
+
+    padding: 0;
+    overflow: hidden;
+    display: block;
+}
+
+/* ==================================
+   Hero Image
+================================== */
 
 .hkMissionHero {
     position: relative;
     isolation: isolate;
     overflow: hidden;
 
-    /* Extend beyond the inner wrapper padding */
-    margin-top: calc(-1 * var(--ml-inner-padding, 25px));
-    margin-left: calc(-1 * var(--ml-inner-padding, 25px));
-    margin-right: calc(-1 * var(--ml-inner-padding, 25px));
-
-    width: auto;
+    width: 100%;
     min-width: 0;
     min-height: 380px;
 
-    border: none;
-    border-bottom: 1px solid var(--ml-border);
+    margin: 0;
+    padding: 0;
+    border: 0;
 
     background-color: #0c1318;
-    background-image: var(--hero-image);
+
+    background-image:
+        linear-gradient(
+            180deg,
+            rgba(6, 12, 18, .15) 0%,
+            rgba(6, 12, 18, .15) 10%,
+            rgba(6, 12, 18, .95) 100%
+        ),
+        var(--hero-image, none);
+
     background-size: cover;
-    background-position: center 20%;
+    background-position: center 25%;
     background-repeat: no-repeat;
+
     box-shadow: none;
 }
 
-/* Image overlay */
+/* Remove any leftover overlay element */
 
 .hkMissionHeroOverlay {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
+    display: none !important;
+}
 
-   background: linear-gradient(
-    180deg,
-    rgba(6, 12, 18, 0.15) 0%,
-    rgba(6, 12, 18, 0.15) 10%,
-    rgba(6, 12, 18, 0.95) 100%
-);
+/* ==================================
+   Japanese Quotation Strip
+================================== */
 
-    mix-blend-mode: normal;
+.hkMissionQuote {
+    position: relative;
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto
+        minmax(0, 1fr) auto
+        minmax(0, 1fr);
+
+    align-items: center;
+    justify-items: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 38px;
+    padding: 10px 20px;
+    margin: 0;
+    box-sizing: border-box;
+
+    background: rgba(15, 23, 27, .85);
+
+    border-top: 1px solid rgba(150, 190, 195, .25);
+    border-bottom: 1px solid rgba(150, 190, 195, .25);
+
+    color: var(--ml-accent);
+    font-size: 9px;
+    letter-spacing: 1px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.hkMissionQuote span {
+    min-width: 0;
+    opacity: .9;
+}
+
+.hkMissionQuote i {
+    color: var(--ml-muted);
+    font-size: 10px;
+    font-style: normal;
+    opacity: .8;
 }
 
 /* Hero Content */
@@ -164,6 +223,7 @@
 .hkMissionOverview {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    padding-top: 12px;
     gap: 8px;
 }
 
@@ -229,7 +289,7 @@
 }
 
 .hkRankCount {
-    font-size: 9px;
+    font-size: 11px;
     color: var(--ml-muted);
 }
 
@@ -368,7 +428,7 @@
 .hkMissionEntry a,
 .hkMissionEntry > span {
     color: var(--ml-text);
-    font-size: 10px;
+    font-size: 12px;
     text-decoration: none;
     overflow-wrap: anywhere;
 }
@@ -380,7 +440,7 @@
 
 .hkMissionEntry small {
     color: var(--ml-muted);
-    font-size: 8px;
+    font-size: 12px;
     letter-spacing: .5px;
     text-transform: uppercase;
 }
@@ -427,7 +487,7 @@
     justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
-    font-size: 9px;
+    font-size: 11px;
     color: var(--ml-muted);
 }
 
@@ -513,7 +573,7 @@
 }
 
 .hkMissionRequirement {
-    font-size: 10px;
+    font-size: 16px;
     line-height: 1.7;
     color: var(--ml-muted);
 }
@@ -679,7 +739,7 @@
 
 .hkMissionEntry a,
 .hkMissionEntry > span {
-    font-size: 11px;
+    font-size: 12px;
 }
 
 .hkMissionEntry small {
@@ -712,6 +772,8 @@
         --ml-padding: 15px;
     }
 }
+
+
 
 /* Mission log — inner wrapper padding */
 
