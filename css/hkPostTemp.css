@@ -596,3 +596,22 @@
     display: block;
     color: rgba(232, 226, 226, .8);
 }
+
+/* List variation with dividers */
+
+.hikari-bgWrap .hikari-extraList.is-divided {
+    gap: 0;
+}
+
+.hikari-bgWrap .is-divided > .hikari-extraItem {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.hikari-bgWrap .is-divided > .hikari-extraItem::before {
+    top: 10px;
+}
+
+.hikari-bgWrap .is-divided > .hikari-extraItem:not(:last-child) {
+    border-bottom: 1px solid var(--divider-color);
+}
