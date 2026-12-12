@@ -16,16 +16,25 @@
     --c1: hsla(0, 100%, 100%, .05);
     --c2: #000;
     --s: 2.5em;
+    --post-shadow:
+    0 54px 55px rgba(0, 0, 0, .663),
+    0 -12px 30px rgba(0, 0, 0, .12),
+    0 4px 6px rgba(0, 0, 0, .12),
+    0 12px 13px rgba(0, 0, 0, .17),
+    0 -3px 5px rgba(0, 0, 0, .09);
     width: 650px;
     max-width: 100%;
     min-width: 0;
     min-height: calc(var(--post-height) + 100px);
     margin: 0 auto;
-    padding: 20px;
+    padding: 50px 25px;
     position: relative;
     isolation: isolate;
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
     font-family: "IM Fell Great Primer", Georgia, serif;
     font-size: 16px;
     line-height: 1.5;
@@ -44,8 +53,8 @@
 }
 
 .hk-speech {
-color: #6771A2;
-font-weight: bold;
+    color: #6771A2;
+    font-weight: bold;
 }
 
 
@@ -61,7 +70,7 @@ font-weight: bold;
     background: #171717c9;
     border: 1px solid #2f2f2f;
     color: var(--text-color);
-    box-shadow: 0 54px 55px rgba(0,0,0,.663), 0 -12px 30px rgba(0,0,0,.12), 0 4px 6px rgba(0,0,0,.12), 0 12px 13px rgba(0,0,0,.17), 0 -3px 5px rgba(0,0,0,.09);
+    box-shadow: var(--post-shadow);
 }
 
 /* 03. Header */
@@ -74,12 +83,14 @@ font-weight: bold;
     text-align: center;
     gap: 8px;
 }
+
 .hikari-bgWrap .hikari-postIcon {
     width: 44px;
     height: 44px;
     display: grid;
     place-items: center;
 }
+
 .hikari-bgWrap .hikari-postTitle {
     font-size: 16px;
     line-height: 1;
@@ -87,12 +98,13 @@ font-weight: bold;
     text-transform: uppercase;
     font-weight: 400;
 }
+
 .hikari-bgWrap .hikari-postSub {
     margin-top: 8px;
     font-size: 10px;
     letter-spacing: 1.6px;
     text-transform: uppercase;
-    color: rgba(232,226,226,.62);
+    color: rgba(232, 226, 226, .62);
 }
 
 /* 04. Scrollable text and footer */
@@ -106,6 +118,7 @@ font-weight: bold;
     font-weight: 400;
     text-align: justify;
 }
+
 .hikari-bgWrap .hikari-postBody-text {
     flex: 1;
     min-height: 0;
@@ -113,17 +126,21 @@ font-weight: bold;
     overflow-y: auto;
     overflow-wrap: anywhere;
 }
+
 .hikari-bgWrap .hikari-postBody-text p {
     margin: 0 0 1em;
 }
+
 .hikari-bgWrap .hikari-postBody-text p:last-child {
     margin-bottom: 0;
 }
+
 .hikari-bgWrap .hikari-postBody-text hr {
     margin: 1em 0;
     border: 0;
     border-top: 1px solid var(--divider-color);
 }
+
 .hikari-bgWrap .hikari-postFooter {
     flex: 0 0 50px;
     padding-top: 10px;
@@ -343,5 +360,204 @@ font-weight: bold;
 
 /* 06. Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-    .hikari-bgWrap::before { animation: none; }
+    .hikari-bgWrap::before {
+        animation: none;
+    }
+}
+
+/* 07. Optional notes and claims */
+
+.hikari-bgWrap .hikari-postNotes {
+    flex-shrink: 0;
+    padding: 15px 20px;
+    border-top: 1px solid var(--divider-color);
+    background: rgba(0, 0, 0, .05);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Notes heading */
+
+/* .hikari-bgWrap .hikari-notesTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #b1b6c9;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hikari-bgWrap .hikari-notesTitle::before {
+    content: "⟡";
+    color: #6771a2;
+    font-size: 16px;
+}
+
+.hikari-bgWrap .hikari-notesTitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--divider-color);
+} */
+
+/* Centred notes heading */
+
+.hikari-bgWrap .hikari-notesTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: #b1b6c9;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.hikari-bgWrap .hikari-notesTitle::before,
+.hikari-bgWrap .hikari-notesTitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--divider-color);
+}
+
+.hikari-bgWrap .hikari-notesTitle span {
+    color: #6771a2;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Notes content */
+
+.hikari-bgWrap .hikari-notesContent {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 150px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Individual note */
+
+.hikari-bgWrap .hikari-note {
+    position: relative;
+    padding-left: 18px;
+    color: rgba(232, 226, 226, .8);
+    overflow-wrap: anywhere;
+}
+
+.hikari-bgWrap .hikari-note::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: #6771a2;
+    font-size: 10px;
+}
+
+.hikari-bgWrap .hikari-note strong {
+    display: block;
+    color: #b1b6c9;
+    font-weight: bold;
+}
+
+/* Hide notes when empty */
+
+.hikari-bgWrap .hikari-postNotes:not( :has(.hikari-note)) {
+    display: none;
+}
+
+/* 08. Optional companion text box */
+
+.hikari-bgWrap .hikari-extraBox {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: min(100%, var(--post-width));
+    padding: 20px 25px;
+    background: #171717c9;
+    border: 1px solid #2f2f2f;
+    color: var(--text-color);
+    box-shadow: var(--post-shadow);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+}
+
+/* Centred heading */
+
+.hikari-bgWrap .hikari-extraTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 15px;
+    color: #b1b6c9;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+/* Heading dividers */
+
+.hikari-bgWrap .hikari-extraTitle::before,
+.hikari-bgWrap .hikari-extraTitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--divider-color);
+}
+
+/* Decorative diamonds */
+
+.hikari-bgWrap .hikari-extraTitle span {
+    color: #6771a2;
+    font-size: 14px;
+    line-height: 1;
+}
+
+/* Text content */
+
+.hikari-bgWrap .hikari-extraContent {
+    overflow-wrap: anywhere;
+}
+
+.hikari-bgWrap .hikari-extraContent p {
+    margin: 0 0 1em;
+}
+
+.hikari-bgWrap .hikari-extraContent p:last-child {
+    margin-bottom: 0;
+}
+
+/* Links */
+
+.hikari-bgWrap .hikari-extraContent a {
+    color: #939dc8;
+    text-decoration: none;
+}
+
+.hikari-bgWrap .hikari-extraContent a:hover {
+    text-decoration: underline;
+}
+
+/* Hide empty boxes */
+
+.hikari-bgWrap .hikari-extraBox:empty {
+    display: none;
+}
+
+.hikari-bgWrap .hikari-extraBox.is-scrollable
+.hikari-extraContent {
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 10px;
 }
