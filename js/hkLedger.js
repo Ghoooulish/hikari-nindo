@@ -49,7 +49,7 @@ function updateHikariLedger() {
 
             if (element) {
                 element.textContent =
-                    "両" + amount.toLocaleString("en-GB");
+                    "両 " + amount.toLocaleString("en-GB");
             }
 
         });
