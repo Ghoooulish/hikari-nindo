@@ -116,14 +116,32 @@ if (document.readyState === "loading") {
 
     const missions = [
 
-        // {
-        //     title: "Example D-Rank Mission",
-        //     url: "YOUR_THREAD_URL",
-        //     section: "C",
-        //     rank: "D",
-        //     status: "ongoing",
-        //     type: "normal"
-        // },
+        {
+            title: "Tsuchinoko Real?",
+            url: "https://nindo.jcink.net/index.php?showtopic=15370",
+            section: "C",
+            rank: "D",
+            status: "completed",
+            type: "normal"
+        },
+
+         {
+            title: "Monster Hunter One Star",
+            url: "https://nindo.jcink.net/index.php?showtopic=15370",
+            section: "C",
+            rank: "D",
+            status: "completed",
+            type: "normal"
+        },
+
+        {
+            title: "Send Them To The Fields",
+            url: "https://nindo.jcink.net/index.php?showtopic=15370",
+            section: "C",
+            rank: "D",
+            status: "completed",
+            type: "normal"
+        },
 
         // {
         //     title: "Example Combat Mission",
