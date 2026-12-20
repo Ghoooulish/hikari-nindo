@@ -615,3 +615,148 @@
 .hikari-bgWrap .is-divided > .hikari-extraItem:not(:last-child) {
     border-bottom: 1px solid var(--divider-color);
 }
+
+/* Header V2 */
+
+/* 10. Alternative post header */
+
+.hikari-bgWrap .hikari-postHeader.hikari-headerV2 {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 180px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 12px;
+    text-align: left;
+    border-bottom: 0;
+    background: linear-gradient(
+        110deg,
+        #111c1bd9,
+        #20332f99,
+        #242e43aa
+    );
+}
+
+.hikari-bgWrap .hikari-headerV2.has-banner {
+    background:
+         linear-gradient(
+            90deg,
+            rgba(0, 0, 0, .55),
+            rgba(0, 0, 0, .35),
+            rgba(0, 0, 0, .15)
+        ),
+        url("../images/Post-Header-1.png") center / cover no-repeat;
+}
+
+/* Kanji watermark */
+
+.hikari-bgWrap .hikari-headerV2::after {
+    content: "光";
+    position: absolute;
+    z-index: -1;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 165px;
+    line-height: 1;
+    color: #b7c8bf14;
+    pointer-events: none;
+}
+
+.hikari-bgWrap .hikari-headerV2.has-banner::after {
+    display: block;
+    color: rgba(232, 226, 226, 0.205);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.155);
+}
+
+/* Post title */
+
+.hikari-bgWrap .hikari-headerV2 .hikari-postTitle {
+    font-size: clamp(22px, 5vw, 32px);
+    line-height: 1.15;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: normal;
+    overflow-wrap: anywhere;
+    color: var(--text-color);
+}
+
+/* Post subtitle */
+
+.hikari-bgWrap .hikari-headerV2 .hikari-postSub {
+    margin: 0;
+    font: 10px/1.5 Arial, sans-serif;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #a5b9b1;
+}
+
+/* Haiku Ribbon */
+
+.hikari-bgWrap .hikari-headerV2 + .hikari-postRibbon {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 20px;
+    background: #0b101355;
+    border-block: 1px solid #708c7d40;
+    font: 9px/1.5 Arial, sans-serif;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    text-align: center;
+    color: #a5b9b1;
+}
+
+/* Auto-fitting haiku ribbon */
+
+.hikari-bgWrap .hikari-postRibbon.hk-fitRibbon {
+    display: block;
+    font-style: italic;
+    text-align: center;
+    font-size: 8px;
+    letter-spacing: .12em;
+    padding: 20px 20px;
+}
+
+.hikari-bgWrap .hk-fitRibbon > span {
+    display: block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Compact SoundCloud player */
+
+.hikari-bgWrap .hikari-postMusic {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hikari-bgWrap .hk-soundcloud {
+    display: block;
+    flex-shrink: 0;
+    width: 100%px;
+    height: 20px;
+    border: 0;
+    z-index: 10;
+    border-radius: 4px;
+    mix-blend-mode: screen;
+  filter: grayscale(100%) invert(100%) brightness(50%) contrast(100%);
+}
+
+.hikari-bgWrap .hk-musicTitle {
+    font: 10px/1.5 Arial, sans-serif;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #a5b9b1;
+    text-shadow: 0 2px 8px #000;
+}
+
