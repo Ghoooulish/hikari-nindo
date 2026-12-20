@@ -577,6 +577,47 @@ if (document.readyState === "loading") {
 
     });
 
-    
 
+/* Automatically resize ribbon text */
+
+(() => {
+    function initFitRibbons() {
+        document.querySelectorAll(".hk-fitRibbon").forEach(ribbon => {
+            if (ribbon.dataset.fitReady) return;
+
+            const text = ribbon.querySelector("span");
+            if (!text) return;
+
+            ribbon.dataset.fitReady = "true";
+            text.title = text.textContent.trim();
+
+            function fitText() {
+                let size = 9;
+                const minSize = 7;
+
+                ribbon.style.fontSize = size + "px";
+
+                while (
+                    text.scrollWidth > text.clientWidth &&
+                    size > minSize
+                ) {
+                    size -= 0.25;
+                    ribbon.style.fontSize = size + "px";
+                }
+            }
+
+            fitText();
+
+            new ResizeObserver(fitText).observe(ribbon);
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initFitRibbons);
+    } else {
+        initFitRibbons();
+    }
 })();
+
+
+}());
