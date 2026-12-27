@@ -537,21 +537,29 @@
     overflow-y: auto;
     padding-right: 10px;
 }
-
 /* Independent claims container */
 
 .hikari-bgWrap.hikari-claimsWrap {
+    width: 650px;
+    max-width: 100%;
     min-height: 0;
     height: auto;
     margin: 15px auto 0;
     padding: 25px 20px;
-    display: grid;
-    place-items: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
-.hikari-claimsWrap .hikari-extraBox {
+/* Match the main post width */
+
+.hikari-bgWrap.hikari-claimsWrap .hikari-extraBox {
+    width: 100%;
+    max-width: var(--post-width, 500px);
+    min-width: 0;
     height: auto;
-    width: min(100%, var(--post-width));
+    box-sizing: border-box;
 }
 
 /* 09. Additional box list */
