@@ -538,6 +538,22 @@
     padding-right: 10px;
 }
 
+/* Independent claims container */
+
+.hikari-bgWrap.hikari-claimsWrap {
+    min-height: 0;
+    height: auto;
+    margin: 15px auto 0;
+    padding: 25px 20px;
+    display: grid;
+    place-items: center;
+}
+
+.hikari-claimsWrap .hikari-extraBox {
+    height: auto;
+    width: min(100%, var(--post-width));
+}
+
 /* 09. Additional box list */
 
 .hikari-bgWrap .hikari-extraList {
