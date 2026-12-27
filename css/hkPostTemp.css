@@ -571,6 +571,17 @@
     font-size: 10px;
 }
 
+/*Fixing double bullet issue when using lists inside the extra box*/
+
+.hikari-bgWrap .hikari-extraList > .hikari-extraItem {
+    list-style: none !important;
+    display: block;
+}
+
+.hikari-bgWrap .hikari-extraItem::marker {
+    content: "";
+}
+
 /* Entry title */
 
 .hikari-bgWrap .hikari-extraItem strong {
