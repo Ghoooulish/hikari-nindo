@@ -799,3 +799,508 @@
     text-shadow: 0 2px 8px #000;
 }
 
+/* 11. Collapsible stat claim entry */
+
+.hikari-claimsWrap .hikari-extraBox.hk-claimEntry {
+    width: 100%;
+    max-width: var(--post-width, 500px);
+    height: auto;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #171717c9;
+    border: 1px solid #2f2f2f;
+    color: var(--text-color);
+    box-shadow: var(--post-shadow, 0 24px 45px #0009);
+}
+
+/* Entry header */
+
+.hikari-claimsWrap .hk-claimHeader {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    min-height: 110px;
+    padding: 20px 25px;
+    cursor: pointer;
+    list-style: none;
+    background: linear-gradient(
+        110deg,
+        #111c1bd9,
+        #20332f99,
+        #242e43aa
+    );
+    border-bottom: 1px solid #708c7d40;
+}
+
+.hikari-claimsWrap .hk-claimHeader::-webkit-details-marker {
+    display: none;
+}
+/* ==================================================
+   11. INDEPENDENT STAT CLAIMS
+   ================================================== */
+
+.hikari-bgWrap.hikari-claimsWrap {
+    width: 650px;
+    max-width: 100%;
+    min-height: 0;
+    height: auto;
+    margin: 15px auto 0;
+    padding: 35px 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* --------------------------------------------------
+   11.1 Claim container
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hikari-extraBox.hk-claimEntry {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--post-width, 500px);
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background: #171717c9;
+    border: 1px solid #2f2f2f;
+    color: var(--text-color, #e8e2e2);
+
+    font-family: "IM Fell Great Primer", Georgia, serif;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+
+    box-shadow: var(--post-shadow,
+        0 54px 55px rgba(0, 0, 0, .663),
+        0 -12px 30px rgba(0, 0, 0, .12),
+        0 4px 6px rgba(0, 0, 0, .12),
+        0 12px 13px rgba(0, 0, 0, .17),
+        0 -3px 5px rgba(0, 0, 0, .09)
+    );
+}
+
+
+/* --------------------------------------------------
+   11.2 Entry header
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimHeader {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+
+    min-height: 110px;
+    padding: 20px 25px;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    background: linear-gradient(
+        110deg,
+        #111c1bd9,
+        #20332f99,
+        #242e43aa
+    );
+
+    border-bottom: 1px solid #708c7d40;
+    transition: background-color .4s ease;
+}
+
+.hikari-claimsWrap .hk-claimHeader::-webkit-details-marker {
+    display: none;
+}
+
+.hikari-claimsWrap .hk-claimHeader::marker {
+    content: "";
+}
+
+.hikari-claimsWrap .hk-claimHeader:hover {
+    background-color: #6771a215;
+}
+
+
+/* --------------------------------------------------
+   11.3 Kanji watermark
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimHeader::after {
+    content: "光";
+
+    position: absolute;
+    z-index: -1;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    font-family: "Yu Mincho",
+                 "Hiragino Mincho ProN",
+                 "Noto Serif CJK JP",
+                 serif;
+
+    font-size: 130px;
+    font-weight: normal;
+    line-height: 1;
+
+    color: rgba(232, 226, 226, .12);
+
+    pointer-events: none;
+    transition: color .4s ease;
+}
+
+.hikari-claimsWrap .hk-claimHeader:hover::after {
+    color: rgba(232, 226, 226, .25);
+}
+
+
+/* --------------------------------------------------
+   11.4 Entry title
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimHeader > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+
+    padding-bottom: 4px;
+
+    font-family: "IM Fell Great Primer", Georgia, serif;
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    line-height: 1.2;
+
+    color: #e8e2e2;
+    border-bottom: 1px solid #a5b9b180;
+}
+
+
+/* --------------------------------------------------
+   11.5 Rotating chevron
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimHeader > span::after {
+    content: "";
+
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 3px;
+
+    border-right: 1px solid #a5b9b1;
+    border-bottom: 1px solid #a5b9b1;
+
+    transform: rotate(45deg);
+    transition: transform .3s ease;
+}
+
+.hikari-claimsWrap .hk-claimEntry[open]
+> .hk-claimHeader > span::after {
+    transform: rotate(225deg);
+}
+
+
+/* --------------------------------------------------
+   11.6 Claim body
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimBody {
+    padding: 30px 25px;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+
+/* --------------------------------------------------
+   11.7 Centred section headings
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hikari-extraTitle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 15px;
+
+    color: #b1b6c9;
+    font-size: 10px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+.hikari-claimsWrap .hikari-extraTitle::before,
+.hikari-claimsWrap .hikari-extraTitle::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--divider-color, #ffffff30);
+}
+
+.hikari-claimsWrap .hikari-extraTitle span {
+    color: #6771a2;
+    font-size: 14px;
+    line-height: 1;
+}
+
+
+/* --------------------------------------------------
+   11.8 Inset claims box
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimQuote {
+    padding: 18px 20px;
+    margin-top: 15px;
+
+    background: #ffffff04;
+    border: 1px solid #708c7d45;
+    box-shadow: inset 0 2px 12px #0002;
+
+    overflow-wrap: anywhere;
+}
+
+.hikari-claimsWrap .hk-claimQuote
++ .hk-claimQuote {
+    margin-top: 20px;
+}
+
+
+/* --------------------------------------------------
+   11.9 Thread title
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimThread {
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+
+    border-bottom: 1px solid #708c7d40;
+
+    color: #b1b6c9;
+    font-size: 17px;
+    font-weight: normal;
+    letter-spacing: .5px;
+}
+
+.hikari-claimsWrap .hk-claimThread a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.hikari-claimsWrap .hk-claimThread a:hover {
+    color: #e8e2e2;
+}
+
+
+/* --------------------------------------------------
+   11.10 Claim lists
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hikari-extraList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hikari-claimsWrap .hikari-extraItem {
+    position: relative;
+    display: block;
+
+    margin: 0;
+    padding-left: 18px;
+
+    list-style: none !important;
+
+    color: rgba(232, 226, 226, .8);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Remove default list markers */
+
+.hikari-claimsWrap .hikari-extraItem::marker {
+    content: "";
+}
+
+/* Decorative diamond bullets */
+
+.hikari-claimsWrap .hikari-extraItem::before {
+    content: "✦";
+
+    position: absolute;
+    left: 0;
+    top: 2px;
+
+    color: #6771a2;
+    font-size: 11px;
+}
+
+/* List entry title */
+
+.hikari-claimsWrap .hikari-extraItem > strong {
+    display: block;
+    margin-bottom: 3px;
+
+    color: #b1b6c9;
+    font-weight: bold;
+}
+
+/* List entry subtitle */
+
+.hikari-claimsWrap .hikari-extraSub {
+    display: block;
+    margin: 6px 0 3px;
+
+    color: #939dc8;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* List entry description */
+
+.hikari-claimsWrap .hikari-extraDesc {
+    display: block;
+    color: rgba(232, 226, 226, .8);
+}
+
+
+/* --------------------------------------------------
+   11.11 Amendments and additional notes
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimNotes {
+    margin-top: 25px;
+
+    color: #e8e2e2;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.hikari-claimsWrap .hk-claimNotes p {
+    margin: 0 0 10px;
+}
+
+.hikari-claimsWrap .hk-claimNotes p:last-child {
+    margin-bottom: 0;
+}
+
+.hikari-claimsWrap .hk-claimNotes:empty {
+    display: none;
+}
+
+
+/* --------------------------------------------------
+   11.12 Links
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimBody a {
+    color: #939dc8;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.hikari-claimsWrap .hk-claimBody a:hover {
+    color: #e8e2e2;
+}
+
+
+/* --------------------------------------------------
+   11.13 Footer
+   -------------------------------------------------- */
+
+.hikari-claimsWrap .hk-claimFooter {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    padding: 12px 20px;
+
+    background: #0b101355;
+    border-top: 1px solid #708c7d40;
+}
+
+.hikari-claimsWrap .hk-claimFooter a {
+    color: #a5b9b1;
+    font: 9px/1.5 Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    text-decoration: none;
+
+    transition: color .25s ease;
+}
+
+.hikari-claimsWrap .hk-claimFooter a:hover {
+    color: #e8e2e2;
+}
+
+
+/* --------------------------------------------------
+   11.14 Responsive adjustments
+   -------------------------------------------------- */
+
+@media (max-width: 440px) {
+
+    .hikari-bgWrap.hikari-claimsWrap {
+        padding: 20px 12px;
+    }
+
+    .hikari-claimsWrap .hk-claimHeader {
+        min-height: 95px;
+        padding: 16px 20px;
+    }
+
+    .hikari-claimsWrap .hk-claimHeader::after {
+        font-size: 110px;
+    }
+
+    .hikari-claimsWrap .hk-claimBody {
+        padding: 22px 15px;
+    }
+
+    .hikari-claimsWrap .hk-claimQuote {
+        padding: 14px;
+    }
+
+}
+
+
+/* --------------------------------------------------
+   11.15 Reduced motion
+   -------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hikari-claimsWrap .hk-claimHeader,
+    .hikari-claimsWrap .hk-claimHeader::after,
+    .hikari-claimsWrap .hk-claimHeader > span::after {
+        transition: none;
+    }
+
+}
